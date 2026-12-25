@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国际油价监控看板</title>
+<style>
+  :root { --brent:#1f4e79; --wti:#c0504d; --text:#1f2937; --muted:#6b7280; --line:#e5e7eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f3f5f9; color:var(--text);
+         font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:32px 24px 48px; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  .sub { color:var(--muted); font-size:13px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:24px 0; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .card .label { font-size:13px; color:var(--muted); margin-bottom:8px; }
+  .card .value { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .card .unit { font-size:12px; color:var(--muted); margin-left:4px; font-weight:400; }
+  .brent { color:var(--brent); } .wti { color:var(--wti); }
+  .delta { margin-top:6px; font-size:13px; }
+  .up { color:#c0392b; } .down { color:#1e8449; } .flat { color:var(--muted); }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+  h2 { font-size:16px; margin:0 0 12px; }
+  h3 { font-size:14px; margin:18px 0 8px; color:#374151; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--muted); font-weight:600; background:#fafbfc; }
+  tbody tr:hover { background:#f8fafc; }
+  .snapshot th { background:var(--brent); color:#fff; border-bottom:none; }
+  .snapshot th:first-child { border-top-left-radius:8px; } .snapshot th:last-child { border-top-right-radius:8px; }
+  .snapshot td { padding:10px; }
+  .snapshot .name { font-weight:600; text-align:left; }
+  .snapshot .name span { font-weight:400; color:var(--muted); font-size:12px; }
+  .snapshot .range { color:#374151; }
+  .eia-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+  .eia-stat { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:13px 15px; }
+  .eia-stat .k { font-size:12.5px; color:var(--muted); }
+  .eia-stat .v { font-size:21px; font-weight:700; color:var(--brent); margin-top:5px; font-variant-numeric:tabular-nums; }
+  .eia-stat .v small { font-size:12px; font-weight:400; color:var(--muted); margin-left:3px; }
+  .note { margin-top:13px; font-size:12.5px; color:var(--muted); line-height:1.75; }
+  .note b { color:var(--text); font-weight:600; }
+  .foot { margin-top:18px; color:var(--muted); font-size:12px; line-height:1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>国际油价监控看板</h1>
+  <div class="sub">数据日期 2026-12-22 · 单位：美元/桶 · 生成于 2026-12-25 10:49（Asia/Shanghai）</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="label">Brent 布伦特</div>
+      <div class="value brent">93.05<span class="unit">美元/桶</span></div>
+      <div class="delta up">▲ 较前一日 +1.04</div>
+    </div>
+    <div class="card">
+      <div class="label">WTI 西德州</div>
+      <div class="value wti">86.64<span class="unit">美元/桶</span></div>
+      <div class="delta up">▲ 较前一日 +2.17</div>
+    </div>
+    <div class="card">
+      <div class="label">Brent − WTI 价差</div>
+      <div class="value">6.41<span class="unit">美元/桶</span></div>
+    </div>
+    <div class="card">
+      <div class="label">最新数据日期</div>
+      <div class="value" style="font-size:22px">2026-12-22</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>本周油价快照</h2>
+    <table class="snapshot">
+      <thead><tr><th>指标</th><th>最新价</th><th>日涨跌</th><th>30 日均值</th><th>180 日区间</th></tr></thead>
+      <tbody>
+        <tr><td class="name">WTI <span>（美元/桶）</span></td><td>86.64</td><td class="up">+2.57%</td><td>83.23</td><td class="range">69.60 – 110.01</td></tr>
+        <tr><td class="name">Brent <span>（美元/桶）</span></td><td>93.05</td><td class="up">+1.13%</td><td>93.48</td><td class="range">68.53 – 135.51</td></tr>
+      </tbody>
+    </table>
+    <div class="note">最新价对应 <b>2026-12-22</b>；30 日均值为近 30 天（自然日）算术平均，180 日区间为近 180 天最低—最高价。</div>
+  </div>
+
+  <div class="panel">
+    <h2>价格走势与月度均价</h2>
+    <svg viewBox="0 0 1040 320" width="100%" height="auto" role="img" aria-label="Brent 与 WTI 走势图" style="display:block;max-width:100%"><rect x="0" y="0" width="1040" height="320" fill="#ffffff"/><line x1="44" y1="286.0" x2="1016" y2="286.0" stroke="#e5e7eb" stroke-width="1"/><text x="38" y="290.0" font-size="11" fill="#6b7280" text-anchor="end">40</text><line x1="44" y1="240.7" x2="1016" y2="240.7" stroke="#e5e7eb" stroke-width="1"/><text x="38" y="244.7" font-size="11" fill="#6b7280" text-anchor="end">60</text><line x1="44" y1="195.3" x2="1016" y2="195.3" stroke="#e5e7eb" stroke-width="1"/><text x="38" y="199.3" font-size="11" fill="#6b7280" text-anchor="end">80</text><line x1="44" y1="150.0" x2="1016" y2="150.0" stroke="#e5e7eb" stroke-width="1"/><text x="38" y="154.0" font-size="11" fill="#6b7280" text-anchor="end">100</text><line x1="44" y1="104.7" x2="1016" y2="104.7" stroke="#e5e7eb" stroke-width="1"/><text x="38" y="108.7" font-size="11" fill="#6b7280" text-anchor="end">120</text><line x1="44" y1="59.3" x2="1016" y2="59.3" stroke="#e5e7eb" stroke-width="1"/><text x="38" y="63.3" font-size="11" fill="#6b7280" text-anchor="end">140</text><line x1="44" y1="14.0" x2="1016" y2="14.0" stroke="#e5e7eb" stroke-width="1"/><text x="38" y="18.0" font-size="11" fill="#6b7280" text-anchor="end">160</text><line x1="44.0" y1="14" x2="44.0" y2="286" stroke="#eef2f7" stroke-width="1"/><text x="44.0" y="302" font-size="11" fill="#6b7280" text-anchor="middle">2026-01</text><line x1="125.3" y1="14" x2="125.3" y2="286" stroke="#eef2f7" stroke-width="1"/><text x="125.3" y="302" font-size="11" fill="#6b7280" text-anchor="middle">2026-02</text><line x1="202.6" y1="14" x2="202.6" y2="286" stroke="#eef2f7" stroke-width="1"/><text x="202.6" y="302" font-size="11" fill="#6b7280" text-anchor="middle">2026-03</text><line x1="292.0" y1="14" x2="292.0" y2="286" stroke="#eef2f7" stroke-width="1"/><text x="292.0" y="302" font-size="11" fill="#6b7280" text-anchor="middle">2026-04</text><line x1="373.4" y1="14" x2="373.4" y2="286" stroke="#eef2f7" stroke-width="1"/><text x="373.4" y="302" font-size="11" fill="#6b7280" text-anchor="middle">2026-05</text><line x1="450.6" y1="14" x2="450.6" y2="286" stroke="#eef2f7" stroke-width="1"/><text x="450.6" y="302" font-size="11" fill="#6b7280" text-anchor="middle">2026-06</text><line x1="536.0" y1="14" x2="536.0" y2="286" stroke="#eef2f7" stroke-width="1"/><text x="536.0" y="302" font-size="11" fill="#6b7280" text-anchor="middle">2026-07</text><line x1="625.5" y1="14" x2="625.5" y2="286" stroke="#eef2f7" stroke-width="1"/><text x="625.5" y="302" font-size="11" fill="#6b7280" text-anchor="middle">2026-08</text><line x1="706.8" y1="14" x2="706.8" y2="286" stroke="#eef2f7" stroke-width="1"/><text x="706.8" y="302" font-size="11" fill="#6b7280" text-anchor="middle">2026-09</text><line x1="792.2" y1="14" x2="792.2" y2="286" stroke="#eef2f7" stroke-width="1"/><text x="792.2" y="302" font-size="11" fill="#6b7280" text-anchor="middle">2026-10</text><line x1="881.7" y1="14" x2="881.7" y2="286" stroke="#eef2f7" stroke-width="1"/><text x="881.7" y="302" font-size="11" fill="#6b7280" text-anchor="middle">2026-11</text><line x1="963.0" y1="14" x2="963.0" y2="286" stroke="#eef2f7" stroke-width="1"/><text x="963.0" y="302" font-size="11" fill="#6b7280" text-anchor="middle">2026-12</text><path d="M44.0,236.2 L48.1,233.9 L52.1,235.9 L56.2,238.2 L60.3,233.1 L64.3,229.1 L68.4,228.4 L72.5,223.5 L76.5,220.6 L80.6,226.7 L84.7,224.9 L88.7,223.3 L92.8,225.4 L96.9,228.3 L100.9,222.2 L105.0,223.2 L109.1,217.4 L113.1,216.0 L117.2,215.7 L121.3,212.9 L125.3,223.2 L129.4,218.0 L133.5,215.4 L137.5,218.3 L141.6,217.0 L145.7,215.3 L149.7,215.7 L153.8,214.6 L157.9,218.5 L161.9,218.1 L166.0,218.5 L170.1,214.0 L174.1,210.8 L178.2,211.8 L182.3,213.7 L186.3,215.3 L190.4,216.4 L194.5,214.2 L198.5,215.0 L202.6,201.6 L206.7,187.9 L210.7,191.8 L214.8,175.9 L218.9,159.7 L222.9,162.8 L227.0,173.0 L231.1,170.4 L235.1,144.6 L239.2,142.7 L243.3,147.6 L247.3,131.0 L251.4,109.0 L255.5,125.0 L259.5,108.2 L263.6,141.4 L267.7,130.9 L271.7,129.3 L275.8,119.6 L279.9,101.3 L283.9,100.4 L288.0,89.5 L292.0,105.7 L296.1,87.4 L300.2,63.4 L304.2,99.9 L308.3,106.9 L312.4,106.8 L316.4,97.2 L320.5,107.6 L324.6,116.2 L328.6,112.3 L332.7,153.1 L336.8,142.3 L340.8,136.1 L344.9,119.5 L349.0,120.0 L353.0,123.1 L357.1,118.5 L361.2,110.1 L365.2,95.2 L369.3,95.1 L373.4,108.6 L377.4,117.1 L381.5,141.6 L385.6,145.9 L389.6,142.1 L393.7,136.2 L397.8,124.2 L401.8,126.7 L405.9,125.3 L410.0,118.4 L414.0,112.1 L418.1,116.8 L422.2,129.8 L426.2,136.8 L430.3,134.4 L434.4,143.8 L438.4,156.6 L442.5,160.3 L446.6,166.1 L450.6,153.9 L454.7,153.4 L458.8,146.2 L462.8,152.3 L466.9,156.1 L471.0,155.8 L475.0,163.3 L479.1,159.7 L483.2,166.2 L487.2,175.7 L491.3,185.5 L495.4,194.2 L499.4,194.6 L503.5,196.8 L507.6,203.3 L511.6,205.1 L515.7,213.3 L519.8,209.5 L523.8,217.6 L527.9,214.4 L532.0,217.0 L536.0,219.7 L540.1,221.3 L544.2,219.0 L548.2,214.0 L552.3,203.3 L556.4,207.9 L560.4,208.2 L564.5,191.7 L568.6,187.0 L572.6,188.4 L576.7,192.5 L580.8,184.0 L584.8,179.5 L588.9,163.9 L593.0,163.3 L597.0,137.9 L601.1,149.3 L605.2,168.5 L609.2,182.8 L613.3,168.2 L617.4,168.3 L621.4,156.9 L625.5,175.2 L629.6,180.7 L633.6,180.3 L637.7,173.5 L641.8,178.1 L645.8,166.5 L649.9,165.3 L654.0,167.0 L658.0,168.1 L662.1,168.1 L666.2,167.2 L670.2,160.7 L674.3,167.3 L678.4,163.6 L682.4,157.0 L686.5,166.5 L690.6,176.7 L694.6,177.7 L698.7,172.3 L702.8,173.2 L706.8,159.0 L710.9,155.5 L715.0,148.8 L719.0,144.9 L723.1,136.1 L727.2,128.4 L731.2,102.4 L735.3,109.1 L739.4,101.8 L743.4,80.2 L747.5,86.9 L751.6,102.0 L755.6,105.4 L759.7,113.4 L763.8,116.2 L767.8,110.4 L771.9,102.6 L776.0,113.7 L780.0,104.7 L784.1,118.4 L788.1,113.9 L792.2,116.4 L796.3,69.5 L800.3,92.2 L804.4,92.3 L808.5,91.1 L812.5,81.6 L816.6,81.9 L820.7,82.1 L824.7,91.6 L828.8,89.8 L832.9,90.3 L836.9,106.2 L841.0,107.3 L845.1,115.5 L849.1,110.6 L853.2,92.4 L857.3,85.9 L861.3,86.3 L865.4,97.6 L869.5,106.5 L873.5,115.4 L877.6,104.3 L881.7,133.2 L885.7,134.1 L889.8,168.5 L893.9,154.6 L897.9,154.9 L902.0,170.3 L906.1,172.3 L910.1,167.8 L914.2,160.4 L918.3,160.9 L922.3,166.1 L926.4,166.0 L930.5,166.1 L934.5,160.9 L938.6,166.4 L942.7,169.9 L946.7,168.6 L950.8,158.8 L954.9,150.2 L958.9,152.0 L963.0,153.9 L967.1,145.9 L971.1,151.1 L975.2,157.0 L979.3,160.9 L983.3,146.9 L987.4,159.7 L991.5,170.8 L995.5,185.4 L999.6,185.6 L1003.7,187.8 L1007.7,183.1 L1011.8,166.8 L1015.9,171.8 L1019.9,168.1 L1024.0,165.8" fill="none" stroke="#1f4e79" stroke-width="2"/><path d="M44.0,247.0 L48.1,245.0 L52.1,247.5 L56.2,249.7 L60.3,245.8 L64.3,243.0 L68.4,242.0 L72.5,238.7 L76.5,236.5 L80.6,242.6 L84.7,242.0 L88.7,240.0 L92.8,239.8 L96.9,242.4 L100.9,239.1 L105.0,239.6 L109.1,236.0 L113.1,234.4 L117.2,229.9 L121.3,230.5 L125.3,237.0 L129.4,234.7 L133.5,230.3 L137.5,234.1 L141.6,232.1 L145.7,230.4 L149.7,231.1 L153.8,229.8 L157.9,233.7 L161.9,233.8 L166.0,234.9 L170.1,228.6 L174.1,225.6 L178.2,225.5 L182.3,226.3 L186.3,227.9 L190.4,228.7 L194.5,229.1 L198.5,224.9 L202.6,215.4 L206.7,207.8 L210.7,207.6 L214.8,193.3 L218.9,170.9 L222.9,162.1 L227.0,186.9 L231.1,179.9 L235.1,160.0 L239.2,153.4 L243.3,165.0 L247.3,159.0 L251.4,158.8 L255.5,158.8 L259.5,152.9 L263.6,174.2 L267.7,165.5 L271.7,169.2 L275.8,158.7 L279.9,147.1 L283.9,139.4 L288.0,143.5 L292.0,145.7 L296.1,120.0 L300.2,117.0 L304.2,158.7 L308.3,150.9 L312.4,153.8 L316.4,148.4 L320.5,165.7 L324.6,165.8 L328.6,158.0 L332.7,181.9 L336.8,170.3 L340.8,164.4 L344.9,161.9 L349.0,151.7 L353.0,153.6 L357.1,150.2 L361.2,142.2 L365.2,126.3 L369.3,130.4 L373.4,137.8 L377.4,137.2 L381.5,152.8 L385.6,153.7 L389.6,152.6 L393.7,146.5 L397.8,136.9 L401.8,139.8 L405.9,139.4 L410.0,129.6 L414.0,122.2 L418.1,122.6 L422.2,146.2 L426.2,149.5 L430.3,149.2 L434.4,155.4 L438.4,167.3 L442.5,166.7 L446.6,170.0 L450.6,159.2 L454.7,155.7 L458.8,150.5 L462.8,157.2 L466.9,162.9 L471.0,161.3 L475.0,168.4 L479.1,164.3 L483.2,169.1 L487.2,175.8 L491.3,184.8 L495.4,195.8 L499.4,193.9 L503.5,194.5 L507.6,197.7 L511.6,207.5 L515.7,214.8 L519.8,211.9 L523.8,217.3 L527.9,213.8 L532.0,216.7 L536.0,218.6 L540.1,218.6 L544.2,218.9 L548.2,214.5 L552.3,207.7 L556.4,210.9 L560.4,212.4 L564.5,197.1 L568.6,194.3 L572.6,193.7 L576.7,195.3 L580.8,187.6 L584.8,185.4 L588.9,181.6 L593.0,178.0 L597.0,165.7 L601.1,168.7 L605.2,185.7 L609.2,193.3 L613.3,181.6 L617.4,183.7 L621.4,181.4 L625.5,190.9 L629.6,201.4 L633.6,202.6 L637.7,197.9 L641.8,195.9 L645.8,186.8 L649.9,184.5 L654.0,184.1 L658.0,189.1 L662.1,186.3 L666.2,181.6 L670.2,180.6 L674.3,178.8 L678.4,173.2 L682.4,179.0 L686.5,181.0 L690.6,186.5 L694.6,187.5 L698.7,184.4 L702.8,185.0 L706.8,169.3 L710.9,167.8 L715.0,166.9 L719.0,166.6 L723.1,163.1 L727.2,156.2 L731.2,141.9 L735.3,147.1 L739.4,144.5 L743.4,134.1 L747.5,141.8 L751.6,142.7 L755.6,146.7 L759.7,156.9 L763.8,158.1 L767.8,165.0 L771.9,159.3 L776.0,183.5 L780.0,151.4 L784.1,158.7 L788.1,156.4 L792.2,150.5 L796.3,154.8 L800.3,158.8 L804.4,158.5 L808.5,161.3 L812.5,153.9 L816.6,152.9 L820.7,161.4 L824.7,160.4 L828.8,158.3 L832.9,139.3 L836.9,131.4 L841.0,127.3 L845.1,132.1 L849.1,141.0 L853.2,140.3 L857.3,128.0 L861.3,138.1 L865.4,142.4 L869.5,135.8 L873.5,137.5 L877.6,132.9 L881.7,149.9 L885.7,150.8 L889.8,168.7 L893.9,163.5 L897.9,162.8 L902.0,171.8 L906.1,173.5 L910.1,173.5 L914.2,167.5 L918.3,168.2 L922.3,174.4 L926.4,173.7 L930.5,179.9 L934.5,180.0 L938.6,178.1 L942.7,192.1 L946.7,190.3 L950.8,186.2 L954.9,187.5 L958.9,189.1 L963.0,180.1 L967.1,178.6 L971.1,184.7 L975.2,183.7 L979.3,187.2 L983.3,185.8 L987.4,186.4 L991.5,186.8 L995.5,197.6 L999.6,197.2 L1003.7,200.5 L1007.7,195.1 L1011.8,187.0 L1015.9,187.0 L1019.9,185.2 L1024.0,180.3" fill="none" stroke="#c0504d" stroke-width="1.6"/><text x="820" y="28" font-size="12" fill="#1f4e79">■ Brent 93.05</text><text x="920" y="28" font-size="12" fill="#c0504d">■ WTI 86.64</text></svg>
+    <h3>近 12 个月月度均价</h3>
+    <table>
+      <thead><tr><th>月份</th><th>Brent 均价</th><th>WTI 均价</th><th>Brent 月末</th><th>WTI 月末</th><th>价差</th></tr></thead>
+      <tbody><tr><td>2026-01</td><td class="t">66.59</td><td>60.04</td><td>72.25</td><td>64.50</td><td>7.75</td></tr><tr><td>2026-02</td><td class="t">70.89</td><td>64.51</td><td>71.32</td><td>66.96</td><td>4.36</td></tr><tr><td>2026-03</td><td class="t">103.13</td><td>91.38</td><td>126.69</td><td>102.86</td><td>23.83</td></tr><tr><td>2026-04</td><td class="t">117.29</td><td>99.63</td><td>124.24</td><td>108.64</td><td>15.60</td></tr><tr><td>2026-05</td><td class="t">107.14</td><td>101.73</td><td>92.88</td><td>91.16</td><td>1.72</td></tr><tr><td>2026-06</td><td class="t">85.63</td><td>84.81</td><td>70.46</td><td>70.56</td><td>-0.10</td></tr><tr><td>2026-07</td><td class="t">84.44</td><td>80.46</td><td>96.95</td><td>86.16</td><td>10.79</td></tr><tr><td>2026-08</td><td class="t">91.08</td><td>83.74</td><td>89.75</td><td>84.57</td><td>5.18</td></tr><tr><td>2026-09</td><td class="t">114.62</td><td>97.31</td><td>115.91</td><td>97.18</td><td>18.73</td></tr><tr><td>2026-10</td><td class="t">123.93</td><td>102.07</td><td>120.15</td><td>107.56</td><td>12.59</td></tr><tr><td>2026-11</td><td class="t">95.54</td><td>89.38</td><td>99.13</td><td>82.77</td><td>16.36</td></tr><tr><td>2026-12</td><td class="t">92.81</td><td>83.37</td><td>93.05</td><td>86.64</td><td>6.41</td></tr></tbody>
+    </table>
+    <div class="note">月度均价为自然月内交易日算术平均，价差取月末值；2026-12-22 所在月份为月初至今。</div>
+  </div>
+
+  <div class="panel"><h2>美国商业原油库存（EIA 周报）</h2><div class="eia-stats"><div class="eia-stat"><div class="k">最新库存（12-18 当周）</div><div class="v">423.3<small>百万桶</small></div></div><div class="eia-stat"><div class="k">周度变化</div><div class="v">+0.8<small>百万桶</small></div></div><div class="eia-stat"><div class="k">前一周变化</div><div class="v">-2.1<small>百万桶</small></div></div><div class="eia-stat"><div class="k">4 周累计</div><div class="v">+4.4<small>百万桶</small></div></div></div><div class="note">去库 = 利好油价，累库 = 承压；库存数据对应 <b>2026-12-18</b> 当周 EIA 周报（4 周累计按周度变化推算）。</div></div>
+
+  <div class="foot">
+    数据源：EIA 日度现货价（Brent / WTI，经 globaloilshock 整理的日序列，与 FRED DCOILBRENTEU / DCOILWTICO 同源；通常滞后 2–4 个工作日）与美国商业原油库存（EIA Weekly Petroleum Status Report）。<br>
+    本页由 oil_monitor.py 自动生成，每次运行后自动更新。
+  </div>
+</div>
+</body></html>
